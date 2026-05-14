@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dijkstra Visualizador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de botones -->
+  <header>
+    <h1>✦ Dijkstra</h1>
+    <button onclick="setMode('add')">➕ Nodo</button>
+    <button onclick="setMode('edge')">🔗 Conectar</button>
+    <button onclick="setMode('delete')">🗑 Borrar</button>
+    <button class="btn-run" onclick="runDijkstra()">▶ Ejecutar</button>
+    <button onclick="resetAll()">↺ Reiniciar</button>
+    <span id="modeLabel">Modo: <strong>Crear nodo</strong></span>
+  </header>
+
+  <!-- Layout: izquierda | canvas | derecha -->
+  <main>
+
+    <!-- Panel izquierdo -->
+    <aside>
+      <div class="card">
+        <h2>¿Cómo usar?</h2>
+        <p>1. Haz clic en el canvas para crear nodos.</p>
+        <p>2. Usa <em>Conectar</em> y haz clic en dos nodos para unirlos.</p>
+        <p>3. Pulsa <em>Ejecutar</em> e ingresa el nodo de inicio.</p>
+      </div>
+      <div class="card">
+        <h2>Leyenda</h2>
+        <div class="legend"><span class="dot azul"></span> Sin visitar</div>
+        <div class="legend"><span class="dot amarillo"></span> Nodo actual</div>
+        <div class="legend"><span class="dot verde"></span> Visitado</div>
+        <div class="legend"><span class="linea roja"></span> Camino usado</div>
+      </div>
+    </aside>
+
+    <!-- Canvas central -->
+    <section>
+      <canvas id="canvas" width="680" height="500"></canvas>
+    </section>
+
+    <!-- Panel derecho -->
+    <aside>
+      <div class="card">
+        <h2>Distancias</h2>
+        <table>
+          <thead><tr><th>Nodo</th><th>Dist.</th><th>Estado</th></tr></thead>
+          <tbody id="distTable"></tbody>
+        </table>
+      </div>
+      <div class="card" style="flex:1">
+        <h2>Pasos</h2>
+        <div id="log">Aún no se ejecutó.</div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
